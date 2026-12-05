@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#081320;--card:#0f2034;--card2:#0b1928;--line:#1d3550;--txt:#e8eef5;--soft:#a3b3c4;--dim:#6f8296;
---teal:#14A38B;--blue:#0B4F8A;--blue2:#1867B0;--amber:#E0A21A;--red:#e5484d;--wa:#1F8A4C}
+--teal:#1866B0;--blue:#0B508B;--blue2:#1866B0;--amber:#E0A21A;--red:#e5484d;--wa:#1F8A4C}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--txt);font-family:"Public Sans",system-ui,sans-serif;line-height:1.55;color-scheme:dark}
@@ -36,7 +36,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .btn.wa{background:var(--wa);color:#fff}.btn.fb{background:#1b4ea0;color:#fff}.btn.x{background:#000;color:#fff;border:1px solid #333}
 .btn.sm{padding:9px 14px;font-size:14px}
 .hero{text-align:center;padding:44px 0 14px;background:radial-gradient(ellipse at 50% 0%,rgba(24,103,176,.25),transparent 60%)}
-.kicker{display:inline-flex;align-items:center;gap:8px;color:#8fe0d0;font:600 13px "Public Sans";letter-spacing:.18em;text-transform:uppercase;border:1px solid rgba(20,163,139,.4);background:rgba(20,163,139,.08);padding:6px 12px;border-radius:99px}
+.kicker{display:inline-flex;align-items:center;gap:8px;color:#8fe0d0;font:600 13px "Public Sans";letter-spacing:.18em;text-transform:uppercase;border:1px solid rgba(24,102,176,.4);background:rgba(24,102,176,.08);padding:6px 12px;border-radius:99px}
 .hero h1{font-size:clamp(42px,8vw,90px);font-weight:800;line-height:.9;margin:16px 0 8px;text-transform:uppercase}
 .hero h1 em{font-style:normal;color:var(--amber);display:block}
 .credit{font-family:"Barlow Condensed";font-size:clamp(16px,2.2vw,21px);letter-spacing:.14em;text-transform:uppercase;color:#cfdbe3;margin:2px 0 14px}
@@ -162,7 +162,7 @@ footer a{color:var(--soft)}
 .ctrl{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;max-width:980px;margin:22px auto 6px}
 .filtro{display:flex;gap:8px;flex-wrap:wrap}
 .filtro button{font:700 14px "Public Sans";padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:#0b1b2c;color:#d5e2ea;cursor:pointer}
-.filtro button.on{background:#14A38B;border-color:#14A38B;color:#fff}
+.filtro button.on{background:#1866B0;border-color:#1866B0;color:#fff}
 .ctrl select{width:auto;font-size:14px;padding:8px 10px}
 .lista{max-width:980px;margin:0 auto}
 .grp{font:800 15px "Public Sans";letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:26px 0 10px;display:flex;align-items:center;gap:10px}
@@ -172,11 +172,11 @@ footer a{color:var(--soft)}
 .pr .top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
 .pr .top .cat{color:var(--c)}
 .st{padding:2px 9px;border-radius:99px;border:1px solid var(--line)}
-.st.si{color:#5fe0c8;border-color:rgba(20,163,139,.6)}.st.no{color:#ff8a8d;border-color:rgba(229,72,77,.6)}
+.st.si{color:#5fe0c8;border-color:rgba(24,102,176,.6)}.st.no{color:#ff8a8d;border-color:rgba(229,72,77,.6)}
 .pr h3{font:700 clamp(20px,2.6vw,24px) "Barlow Condensed";color:#fff;text-transform:none;margin:8px 0 10px;line-height:1.2}
 .pb{display:flex;align-items:center;gap:12px}
 .pb .trk{position:relative;flex:1;height:10px;border-radius:99px;background:#1d3550}
-.pb .trk i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:#14A38B}
+.pb .trk i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:#1866B0}
 .pb .trk u{position:absolute;top:-5px;width:3px;height:20px;background:#ffd27a;border-radius:2px;margin-left:-1.5px}
 .pb .trk s{position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px dashed #6f8296}
 .pb b{font:800 28px "Barlow Condensed";color:#fff;min-width:64px;text-align:right}
@@ -375,7 +375,7 @@ function dist(){ var cel=window.innerWidth<700, W=cel?500:1000, R=cel?9:10, G=2*
   var H=40+(mx+1)*G+40, base=H-40, s='<line x1="20" y1="'+base+'" x2="'+(W-20)+'" y2="'+base+'" stroke="#2b4a68" stroke-width="2"/>';
   for(var t=0;t<=70;t+=10){ s+='<line x1="'+X(t)+'" y1="'+base+'" x2="'+X(t)+'" y2="'+(base+6)+'" stroke="#2b4a68"/><text x="'+X(t)+'" y="'+(base+26)+'" text-anchor="middle" fill="#6f8296" font-size="'+F+'" font-family="Public Sans">'+t+' %</text>'; }
   s+='<line x1="'+X(50)+'" y1="14" x2="'+X(50)+'" y2="'+base+'" stroke="#6f8296" stroke-dasharray="4 5"/><text x="'+(X(50)+6)+'" y="26" fill="#6f8296" font-size="'+(F-1)+'" font-family="Public Sans">50 %</text>';
-  P.forEach(function(x){ var cy=base-R-4-x._k*G, col=x.e==="si"?"#14A38B":x.e==="no"?"#E5484D":CM[x.k].col;
+  P.forEach(function(x){ var cy=base-R-4-x._k*G, col=x.e==="si"?"#1866B0":x.e==="no"?"#E5484D":CM[x.k].col;
     s+='<g class="pt" data-id="'+x.id+'"><title>'+esc(x.t)+' — '+x.p+' %</title><circle cx="'+X(x.p)+'" cy="'+cy+'" r="'+R+'" fill="'+col+'" fill-opacity="'+(ZONA==="todo"||x.z===ZONA?.95:.15)+'" stroke="#06101b" stroke-width="2"/></g>'; });
   var sv=document.getElementById("dist"); sv.setAttribute("viewBox","0 0 "+W+" "+H); sv.innerHTML=s;
   document.getElementById("leg").innerHTML=CATS.map(function(c){return '<span><i style="background:'+c[2]+'"></i>'+c[1]+'</span>';}).join(""); }

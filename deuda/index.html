@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#081320;--card:#0f2034;--card2:#0b1928;--line:#1d3550;--txt:#e8eef5;--soft:#a3b3c4;--dim:#6f8296;
---teal:#14A38B;--blue:#0B4F8A;--blue2:#1867B0;--amber:#E0A21A;--red:#e5484d;--wa:#1F8A4C}
+--teal:#1866B0;--blue:#0B508B;--blue2:#1866B0;--amber:#E0A21A;--red:#e5484d;--wa:#1F8A4C}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--txt);font-family:"Public Sans",system-ui,sans-serif;line-height:1.55;color-scheme:dark}
@@ -36,7 +36,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .btn.wa{background:var(--wa);color:#fff}.btn.fb{background:#1b4ea0;color:#fff}.btn.x{background:#000;color:#fff;border:1px solid #333}
 .btn.sm{padding:9px 14px;font-size:14px}
 .hero{text-align:center;padding:44px 0 14px;background:radial-gradient(ellipse at 50% 0%,rgba(24,103,176,.25),transparent 60%)}
-.kicker{display:inline-flex;align-items:center;gap:8px;color:#8fe0d0;font:600 13px "Public Sans";letter-spacing:.18em;text-transform:uppercase;border:1px solid rgba(20,163,139,.4);background:rgba(20,163,139,.08);padding:6px 12px;border-radius:99px}
+.kicker{display:inline-flex;align-items:center;gap:8px;color:#8fe0d0;font:600 13px "Public Sans";letter-spacing:.18em;text-transform:uppercase;border:1px solid rgba(24,102,176,.4);background:rgba(24,102,176,.08);padding:6px 12px;border-radius:99px}
 .hero h1{font-size:clamp(42px,8vw,90px);font-weight:800;line-height:.9;margin:16px 0 8px;text-transform:uppercase}
 .hero h1 em{font-style:normal;color:var(--amber);display:block}
 .credit{font-family:"Barlow Condensed";font-size:clamp(16px,2.2vw,21px);letter-spacing:.14em;text-transform:uppercase;color:#cfdbe3;margin:2px 0 14px}
@@ -357,7 +357,7 @@ function barras(id,datos,opt){
 var M=[["Ago.","2022",804.9,"#E0A21A"],["Ene.","2025",1031,"#d9645a"],["Jun.","2025",1093,"#d9645a"],["Ene.","2026",1205.7,"#d9645a"],["Feb.","2026",1238,"#d9645a"],["Jun.","2026",1167.2,"#d9645a"],["Jul.","2026",1160.6,"#d9645a"],["Ago.","2026",1169,"#5fa8d3"],["Sep.","2026",1185.5,"#5fa8d3"]];
 barras("ch1",M.map(function(m){return {x:m[0],x2:m[1],v:m[2],c:m[3]};}),{max:1300,aria:"Deuda bruta del Gobierno Nacional Central en billones de pesos",fs:17,fx:15,lab:function(d){return "$"+d.v.toLocaleString("es-CO",{maximumFractionDigits:1});}});
 var DEU={"1998":27.5,"1999":34,"2000":38,"2001":41.1,"2002":47.5,"2003":45,"2004":41.5,"2005":38.5,"2006":36,"2007":32.7,"2008":32.4,"2009":35.4,"2010":36.5,"2011":35.8,"2012":34,"2013":37.6,"2014":43.3,"2015":50.4,"2016":49.9,"2017":49.4,"2018":51.8,"2019":51,"2020":65.3,"2021":64.4,"2022":61.3,"2023":55.4,"2024":61,"2025":59.9};
-var GOB=[["Samper",1998,1998,"#4a5a6b"],["Pastrana",1999,2002,"#3b82c4"],["Uribe",2003,2010,"#14A38B"],["Santos",2011,2018,"#9b6bd6"],["Duque",2019,2022,"#E0A21A"],["Petro",2023,2025,"#d9645a"]];
+var GOB=[["Samper",1998,1998,"#4a5a6b"],["Pastrana",1999,2002,"#3b82c4"],["Uribe",2003,2010,"#1866B0"],["Santos",2011,2018,"#9b6bd6"],["Duque",2019,2022,"#E0A21A"],["Petro",2023,2025,"#d9645a"]];
 function col(y){ for(var i=0;i<GOB.length;i++) if(y>=GOB[i][1]&&y<=GOB[i][2]) return GOB[i][3]; return "#888"; }
 var D2=Object.keys(DEU).map(function(y){ y=+y; return {x:"’"+String(y).slice(2),v:DEU[y],c:col(y),y:y}; });
 barras("ch2",D2,{max:70,aria:"Deuda pública de Colombia como porcentaje del PIB, 1998 a 2025",fs:12,fx:12,lab:function(d){return (d.y%2===0||d.y>=2020)?String(d.v).replace(".",","):"";}});

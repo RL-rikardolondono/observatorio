@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#081320;--card:#0f2034;--card2:#0b1928;--line:#1d3550;--txt:#e8eef5;--soft:#a3b3c4;--dim:#6f8296;
---teal:#14A38B;--blue:#0B4F8A;--blue2:#1867B0;--amber:#E0A21A;--red:#e5484d;--wa:#1F8A4C}
+--teal:#1866B0;--blue:#0B508B;--blue2:#1866B0;--amber:#E0A21A;--red:#e5484d;--wa:#1F8A4C}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--txt);font-family:"Public Sans",system-ui,sans-serif;line-height:1.55;color-scheme:dark}
@@ -36,7 +36,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .btn.wa{background:var(--wa);color:#fff}.btn.fb{background:#1b4ea0;color:#fff}.btn.x{background:#000;color:#fff;border:1px solid #333}
 .btn.sm{padding:9px 14px;font-size:14px}
 .hero{text-align:center;padding:44px 0 14px;background:radial-gradient(ellipse at 50% 0%,rgba(24,103,176,.25),transparent 60%)}
-.kicker{display:inline-flex;align-items:center;gap:8px;color:#8fe0d0;font:600 13px "Public Sans";letter-spacing:.18em;text-transform:uppercase;border:1px solid rgba(20,163,139,.4);background:rgba(20,163,139,.08);padding:6px 12px;border-radius:99px}
+.kicker{display:inline-flex;align-items:center;gap:8px;color:#8fe0d0;font:600 13px "Public Sans";letter-spacing:.18em;text-transform:uppercase;border:1px solid rgba(24,102,176,.4);background:rgba(24,102,176,.08);padding:6px 12px;border-radius:99px}
 .hero h1{font-size:clamp(42px,8vw,90px);font-weight:800;line-height:.9;margin:16px 0 8px;text-transform:uppercase}
 .hero h1 em{font-style:normal;color:var(--amber);display:block}
 .credit{font-family:"Barlow Condensed";font-size:clamp(16px,2.2vw,21px);letter-spacing:.14em;text-transform:uppercase;color:#cfdbe3;margin:2px 0 14px}
@@ -199,7 +199,7 @@ footer a{color:var(--soft)}
     <section>
       <div class="sec-h"><h2>El sueldo frente a <span>los precios y la comida</span></h2><p>Desde enero de 2019 = 100. La línea verde es el salario mínimo: sube de golpe cada enero y luego se queda quieto todo el año. La azul muestra cuánto han subido los precios en total desde 2019 y la roja, la comida (alimentos y bebidas no alcohólicas). La punteada amarilla es la inflación de cada año, en porcentaje (escala de la derecha; 2026 va de enero a octubre). Cuando la verde queda por encima, el mínimo alcanza para más; cuando la roja la alcanza, la comida se come el aumento.</p></div>
       <div class="panel chart" id="ch0"></div>
-      <div class="lg3"><span><i style="background:#14A38B"></i>Salario mínimo</span><span><i style="background:#5fa8d3"></i>Precios acumulados (IPC)</span><span><i style="background:repeating-linear-gradient(90deg,#E0A21A 0 7px,transparent 7px 11px)"></i>Inflación de cada año (%, escala derecha)</span><span><i style="background:#ff6b6f"></i>Comida (alimentos y bebidas)</span></div>
+      <div class="lg3"><span><i style="background:#1866B0"></i>Salario mínimo</span><span><i style="background:#5fa8d3"></i>Precios acumulados (IPC)</span><span><i style="background:repeating-linear-gradient(90deg,#E0A21A 0 7px,transparent 7px 11px)"></i>Inflación de cada año (%, escala derecha)</span><span><i style="background:#ff6b6f"></i>Comida (alimentos y bebidas)</span></div>
       <div class="out" id="pp" style="margin-top:16px"></div>
       <p class="note">Fuente: DANE, variación anual del IPC total y de la división «Alimentos y bebidas no alcohólicas» a diciembre de cada año (2019-2025) y en lo corrido de 2026 hasta octubre. El DANE publica esta división con la canasta actual desde 2019. Salario mínimo por decreto de cada año.</p>
     </section>
@@ -358,7 +358,7 @@ function barras(id,datos,opt){
   for(var g=0;g<=4;g++){ var yy=mt+(H-mt-mb)*g/4; s+='<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+yy+'" y2="'+yy+'" stroke="#1d3550" stroke-width="1"/>'; }
   datos.forEach(function(d,i){
     var h=(H-mt-mb)*d.v/max, x=ml+i*bw+bw*0.15, w=bw*0.7, y=H-mb-h;
-    s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="'+(d.c||"#14A38B")+'"><title>'+d.t+'</title></rect>';
+    s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="'+(d.c||"#1866B0")+'"><title>'+d.t+'</title></rect>';
     if(opt.lab(d,i)) s+='<text x="'+(x+w/2)+'" y="'+(y-7)+'" text-anchor="middle" fill="#fff" font-size="12" font-family="Public Sans" font-weight="700">'+opt.lab(d,i)+'</text>';
     s+='<text x="'+(x+w/2)+'" y="'+(H-mb+18)+'" text-anchor="middle" fill="#a3b3c4" font-size="12" font-family="Public Sans">’'+String(d.y).slice(2)+'</text>';
   });
@@ -376,7 +376,7 @@ function barras(id,datos,opt){
   for(var yy=2019;yy<=2026;yy++) s+='<text x="'+X(yy+0.45)+'" y="'+(H-12)+'" text-anchor="middle" fill="#a3b3c4" font-size="12" font-family="Public Sans">'+yy+'</text>';
   var w="";
   for(var y2=2019;y2<=2026;y2++){ var vv=SM[y2]/SM[2019]*100, te=y2===2026?2026.83:y2+1; w+=(y2===2019?"M":"L")+X(y2)+","+Y(vv)+" L"+X(te)+","+Y(vv)+" "; }
-  s+='<path d="'+w+'" fill="none" stroke="#14A38B" stroke-width="3.5"/>';
+  s+='<path d="'+w+'" fill="none" stroke="#1866B0" stroke-width="3.5"/>';
   function linea(k,c){ return '<path d="'+P.map(function(p,i){return (i?"L":"M")+X(p.t)+","+Y(p[k]);}).join(" ")+'" fill="none" stroke="'+c+'" stroke-width="3"/>'; }
   s+=linea("g","#5fa8d3")+linea("f","#ff6b6f");
   /* inflación de cada año (%), escala derecha 0-30 % */
